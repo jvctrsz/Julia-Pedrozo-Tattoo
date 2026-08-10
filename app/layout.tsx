@@ -90,7 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebSite",
-                  name: "jpyoarttattoo",
+                  name: "jpyotattoo",
                   alternateName: "Julia Pedrozo Tattoo",
                   url: "https://juliapedrozotattoo.com.br",
                 }),

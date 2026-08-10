@@ -9,5 +9,5 @@ export const AVAILABLE_WORKS_WHATSAPP_MESSAGE = encodeURIComponent(
 );
 export const AVAILABLE_WORKS_WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${AVAILABLE_WORKS_WHATSAPP_MESSAGE}`;
 
-export const INSTAGRAM_HANDLE = "@jpyoarttattoo";
-export const INSTAGRAM_URL = "https://www.instagram.com/jpyoarttattoo/";
+export const INSTAGRAM_HANDLE = "@jpyotattoo";
+export const INSTAGRAM_URL = "https://www.instagram.com/jpyotattoo/";
