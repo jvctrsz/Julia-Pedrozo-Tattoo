@@ -1,14 +1,9 @@
 "use client";
 
-import {
-  INSTAGRAM_HANDLE,
-  INSTAGRAM_URL,
-  WHATSAPP_URL,
-} from "@/src/config";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL } from "@/src/config";
 import { motion } from "motion/react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { FaMapLocation } from "react-icons/fa6";
-
 
 const contactItems = [
   {
@@ -43,8 +38,8 @@ const contactItems = [
 ];
 
 const scheduleItems = [
-  { day: "Seg - Sex", hours: "09:00 - 20:00" },
-  { day: "Sábados", hours: "14:30 - 17:00" },
+  { day: "Seg - Qui", hours: "09:00 - 19:00" },
+  { day: "Sex - Sab", hours: "10:30" },
   { day: "Domingo", hours: "Fechado" },
 ];
 
