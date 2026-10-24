@@ -39,7 +39,7 @@ export const WorksGrid = ({
       (data ?? []).map((image) => ({
         id: image.id,
         image: image.url,
-        title: image.title,
+        ...(image.title ? { title: image.title } : {}),
         ...(image.category ? { category: image.category } : {}),
       })),
     [data],

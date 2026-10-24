@@ -64,9 +64,11 @@ export const WorkCard = ({
         <Image
           src={src}
           alt={
-            showCategory && work.category
+            work.title && showCategory && work.category
               ? `${work.title} — ${work.category} por Julia Pedrozo`
-              : `${work.title} por Julia Pedrozo`
+              : work.title
+                ? `${work.title} por Julia Pedrozo`
+                : "Arte disponível para tatuagem por Julia Pedrozo"
           }
           fill
           sizes={
@@ -97,14 +99,16 @@ export const WorkCard = ({
               {work.category}
             </span>
           )}
-          <p
-            className={classNames(
-              "text-white",
-              isFeatured ? "text-2xl" : "text-xl",
-            )}
-          >
-            {work.title}
-          </p>
+          {work.title && (
+            <p
+              className={classNames(
+                "text-white",
+                isFeatured ? "text-2xl" : "text-xl",
+              )}
+            >
+              {work.title}
+            </p>
+          )}
 
           <div className="absolute top-4 right-4 flex items-center justify-center size-9 bg-white/10 border border-white/20 text-white backdrop-blur-sm">
             <MagnifyingGlassPlusIcon className="size-4" />
@@ -116,7 +120,11 @@ export const WorkCard = ({
         type="button"
         onClick={onOpen}
         onFocus={handlePreload}
-        aria-label={`Ver ${work.title} em tela cheia`}
+        aria-label={
+          work.title
+            ? `Ver ${work.title} em tela cheia`
+            : "Ver arte em tela cheia"
+        }
         className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
       />
     </motion.li>

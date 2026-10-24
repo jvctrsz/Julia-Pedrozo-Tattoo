@@ -26,14 +26,14 @@ export const MAIN_WORK_CATEGORIES: readonly string[] = WORK_CATEGORIES.filter(
 export interface WorkImage {
   id: string;
   url: string;
-  title: string;
+  title: string | null;
   category: string | null;
 }
 
 export interface WorkGalleryItem {
   id: string | number;
   image: string;
-  title: string;
+  title?: string;
   category?: string;
 }
 

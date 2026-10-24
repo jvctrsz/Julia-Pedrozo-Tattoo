@@ -15,7 +15,7 @@ model Image {
   id        String   @id @default(cuid())
   url       String
   publicId  String   @unique
-  title     String
+  title     String?
   category  String?
   type      WorkType @default(REALIZADO)
   createdAt DateTime @default(now())

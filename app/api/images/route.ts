@@ -48,12 +48,17 @@ export async function POST(req: NextRequest) {
     typeof url !== "string" ||
     !url.trim() ||
     typeof publicId !== "string" ||
-    !publicId.trim() ||
-    typeof title !== "string" ||
-    !title.trim()
+    !publicId.trim()
   ) {
     return NextResponse.json(
       { error: "Campos obrigatórios: url, publicId e title" },
+      { status: 400 },
+    );
+  }
+
+  if (type === "realizado" && (typeof title !== "string" || !title.trim())) {
+    return NextResponse.json(
+      { error: "TÃ­tulo obrigatÃ³rio para trabalhos realizados" },
       { status: 400 },
     );
   }
@@ -79,7 +84,7 @@ export async function POST(req: NextRequest) {
     data: {
       url,
       publicId,
-      title: title.trim(),
+      title: type === "realizado" ? title.trim() : null,
       category:
         type === "realizado" && typeof category === "string"
           ? category.trim()

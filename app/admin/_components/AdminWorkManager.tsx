@@ -100,7 +100,7 @@ export default function AdminWorkManager({
 
   const handleUpload = async (event: FormEvent) => {
     event.preventDefault();
-    if (!file || !title.trim()) return;
+    if (!file || (managesCategories && !title.trim())) return;
 
     setUploading(true);
     setFeedback("");
@@ -136,7 +136,7 @@ export default function AdminWorkManager({
       await api.post("/images", {
         url: secure_url,
         publicId: public_id,
-        title: title.trim(),
+        ...(managesCategories ? { title: title.trim() } : {}),
         ...(managesCategories ? { category } : {}),
         type,
       });
@@ -288,23 +288,25 @@ export default function AdminWorkManager({
               />
             </div>
 
-            <div>
-              <label
-                htmlFor={`title-${type}`}
-                className="block text-xs uppercase tracking-widest text-black/40 mb-3"
-              >
-                Título
-              </label>
-              <input
-                id={`title-${type}`}
-                type="text"
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-                placeholder="Ex: Flor de Lótus"
-                required
-                className="w-full border border-black/20 text-black px-4 py-3 text-sm placeholder:text-black/20 focus:outline-none focus:border-black/60 transition-colors"
-              />
-            </div>
+            {managesCategories && (
+              <div>
+                <label
+                  htmlFor={`title-${type}`}
+                  className="block text-xs uppercase tracking-widest text-black/40 mb-3"
+                >
+                  Título
+                </label>
+                <input
+                  id={`title-${type}`}
+                  type="text"
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  placeholder="Ex: Flor de Lótus"
+                  required
+                  className="w-full border border-black/20 text-black px-4 py-3 text-sm placeholder:text-black/20 focus:outline-none focus:border-black/60 transition-colors"
+                />
+              </div>
+            )}
 
             {managesCategories && (
               <fieldset>
@@ -334,7 +336,9 @@ export default function AdminWorkManager({
 
             <button
               type="submit"
-              disabled={uploading || !file || !title.trim()}
+              disabled={
+                uploading || !file || (managesCategories && !title.trim())
+              }
               className="w-full flex items-center justify-center gap-2 bg-black text-white px-6 py-3 text-xs uppercase tracking-widest hover:bg-black/80 transition-colors disabled:opacity-30 cursor-pointer"
             >
               {uploading ? "Enviando…" : "Publicar"}
@@ -381,7 +385,7 @@ export default function AdminWorkManager({
                       alt={
                         managesCategories && image.category
                           ? `${image.title} — ${image.category}`
-                          : image.title
+                          : (image.title ?? "Arte disponível para tatuagem")
                       }
                       fill
                       sizes="(max-width: 640px) 50vw, 33vw"
@@ -409,7 +413,9 @@ export default function AdminWorkManager({
                     }
                     disabled={deletingId === image.id}
                     aria-haspopup="dialog"
-                    aria-label={`Excluir ${image.title}`}
+                    aria-label={
+                      image.title ? `Excluir ${image.title}` : "Excluir imagem"
+                    }
                     className="mt-3 inline-flex min-h-10 items-center gap-2 border border-black/20 px-3 py-2 text-xs uppercase tracking-widest text-black/60 transition-colors hover:border-red-600 hover:text-red-600 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-wait disabled:opacity-40"
                   >
                     <TrashIcon className="size-4" aria-hidden="true" />

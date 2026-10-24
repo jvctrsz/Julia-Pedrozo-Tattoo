@@ -153,7 +153,11 @@ export const ImageLightbox = ({
           onClick={onClose}
           role="dialog"
           aria-modal="true"
-          aria-label={`Visualizando: ${current.title}`}
+          aria-label={
+            current.title
+              ? `Visualizando: ${current.title}`
+              : "Visualizando arte disponível"
+          }
         >
           <button
             ref={closeButtonRef}
@@ -220,9 +224,11 @@ export const ImageLightbox = ({
                 key={currentIndex}
                 src={optimizeImage(current.image, 1200, "full")}
                 alt={
-                  showCategory && current.category
+                  current.title && showCategory && current.category
                     ? `${current.title} — ${current.category} por Julia Pedrozo`
-                    : `${current.title} por Julia Pedrozo`
+                    : current.title
+                      ? `${current.title} por Julia Pedrozo`
+                      : "Arte disponível para tatuagem por Julia Pedrozo"
                 }
                 width={1080}
                 height={1350}
@@ -249,9 +255,9 @@ export const ImageLightbox = ({
                   {current.category}
                 </p>
               )}
-              <p className="text-white text-sm tracking-wide">
+              {current.title && <p className="text-white text-sm tracking-wide">
                 {current.title}
-              </p>
+              </p>}
             </figcaption>
           </figure>
 
