@@ -90,8 +90,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebSite",
-                  name: "jpyotattoo",
-                  alternateName: "Julia Pedrozo Tattoo",
+                  "@id": "https://juliapedrozotattoo.com.br/#website",
+                  name: "Julia Pedrozo Tattoo",
+                  alternateName: "Julia Pedrozo",
                   url: "https://juliapedrozotattoo.com.br",
                 }),
               }}
@@ -101,8 +102,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               dangerouslySetInnerHTML={{
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
-                  "@type": "TattooParlor",
+                  "@type": ["TattooParlor", "LocalBusiness"],
+                  "@id": "https://juliapedrozotattoo.com.br/#business",
                   name: "Julia Pedrozo Tattoo",
+                  alternateName: "Julia Pedrozo",
                   image: "https://juliapedrozotattoo.com.br/og-image.jpg",
                   url: "https://juliapedrozotattoo.com.br",
                   telephone: `+${WHATSAPP_PHONE}`,
