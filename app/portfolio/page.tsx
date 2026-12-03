@@ -3,7 +3,10 @@ import PageHeader from "../Components/PageHeader";
 import { PortfolioGrid } from "../Components/portfolio/PortfolioGrid";
 
 export const metadata: Metadata = {
-  title: "Portfólio | Julia Pedrozo Tattoo",
+  title: "Portfólio",
+  alternates: {
+    canonical: "/portfolio",
+  },
   description:
     "Conheça os trabalhos de Julia Pedrozo — tatuagens em Fine Line, Blackwork e Floral em Sinop, MT.",
   keywords: ["portfólio tatuagem", "fine line sinop", "blackwork sinop", "floral tattoo", "julia pedrozo"],

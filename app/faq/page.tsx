@@ -4,7 +4,10 @@ import { FAQList } from "../Components/faq/FAQList";
 import { FAQCta } from "../Components/faq/FAQCta";
 
 export const metadata: Metadata = {
-  title: "Dúvidas Frequentes | Julia Pedrozo Tattoo",
+  title: "Dúvidas Frequentes",
+  alternates: {
+    canonical: "/faq",
+  },
   description:
     "Tire suas dúvidas sobre tatuagem com Julia Pedrozo em Sinop - MT. Veja informações sobre orçamento, agendamento, cuidados pós-tattoo, pagamento e estilos disponíveis.",
   keywords: [

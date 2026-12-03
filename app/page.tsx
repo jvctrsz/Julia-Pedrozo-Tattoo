@@ -4,6 +4,9 @@ import { FeaturedWorksSection } from "./Components/home/FeaturedWorksSection";
 
 export const metadata: Metadata = {
   title: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT",
+  alternates: {
+    canonical: "/",
+  },
   description:
     "Portfólio de Julia Pedrozo, tatuadora especialista em Blackwork e Fine Line em Sinop - MT. Também atende Anime, Old School e Floral. Agende sua tatuagem.",
   keywords: [
