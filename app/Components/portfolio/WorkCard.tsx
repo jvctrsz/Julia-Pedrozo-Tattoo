@@ -84,6 +84,7 @@ export const WorkCard = ({
           placeholder={!isCloudinary ? "blur" : undefined}
           blurDataURL={!isCloudinary ? LOCAL_BLUR_DATA_URL : undefined}
           onLoad={() => setIsLoaded(true)}
+          onError={() => setIsLoaded(true)}
           loading="lazy"
         />
         <figcaption

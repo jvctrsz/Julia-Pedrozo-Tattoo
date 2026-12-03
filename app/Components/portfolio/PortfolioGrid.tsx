@@ -31,7 +31,7 @@ export const WorksGrid = ({
   const [activeFilter, setActiveFilter] = useState("Todos");
   const showFilters = type === "realizado";
   const { data, error, isLoading } = useSWR<WorkImage[]>(
-    `/images?type=${type}`,
+    `/images?type=${type}&limit=100`,
   );
 
   const databaseItems: WorkGalleryItem[] = useMemo(
@@ -51,6 +51,7 @@ export const WorksGrid = ({
   );
 
   const filteredItems = useMemo(() => {
+    if (type === "disponivel") return allItems;
     if (activeFilter === "Todos") return allItems;
     if (activeFilter === "Outros") {
       return allItems.filter(
@@ -59,7 +60,7 @@ export const WorksGrid = ({
       );
     }
     return allItems.filter((item) => item.category === activeFilter);
-  }, [allItems, activeFilter]);
+  }, [allItems, activeFilter, type]);
 
   return (
     <section className="pt-20 lg:pt-28">
@@ -105,6 +106,7 @@ export const WorksGrid = ({
         galleryLabel={galleryLabel}
         emptyMessage={emptyMessage}
         showCategory={showFilters}
+        showQuote={type === "disponivel"}
       />
     </section>
   );

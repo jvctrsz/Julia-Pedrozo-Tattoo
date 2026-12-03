@@ -7,11 +7,15 @@ import {
   XMarkIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ArrowDownTrayIcon,
 } from "@heroicons/react/24/outline";
+import { FaWhatsapp } from "react-icons/fa";
 import { classNames } from "@/src/miscellaneous";
+import { getAvailableWorkWhatsAppUrl } from "@/src/config";
 import {
   optimizeImage,
   getCloudinaryBlurURL,
+  getDownloadImageURL,
 } from "@/src/Utils/cloudinaryOptimization";
 import {
   LOCAL_BLUR_DATA_URL,
@@ -26,6 +30,7 @@ interface ImageLightboxProps {
   onClose: () => void;
   onNavigate: (index: number) => void;
   showCategory?: boolean;
+  showQuote?: boolean;
 }
 
 export const ImageLightbox = ({
@@ -34,6 +39,7 @@ export const ImageLightbox = ({
   onClose,
   onNavigate,
   showCategory = true,
+  showQuote = false,
 }: ImageLightboxProps) => {
   const isOpen = currentIndex !== null;
   const total = items.length;
@@ -139,6 +145,9 @@ export const ImageLightbox = ({
 
   const current = currentIndex !== null ? items[currentIndex] : null;
   const isCloudinary = current?.image.includes("res.cloudinary.com");
+  const imageMaxHeight = showQuote
+    ? "calc(100dvh - 290px)"
+    : "calc(100vh - 140px)";
 
   return (
     <AnimatePresence>
@@ -208,7 +217,7 @@ export const ImageLightbox = ({
           >
             <div
               className="relative w-full max-w-4xl mx-auto"
-              style={{ maxHeight: "calc(100vh - 140px)" }}
+              style={{ maxHeight: imageMaxHeight }}
             >
               <div
                 aria-hidden="true"
@@ -236,7 +245,7 @@ export const ImageLightbox = ({
                   "w-full h-auto object-contain transition-opacity duration-500",
                   isImageLoaded ? "opacity-100" : "opacity-0",
                 )}
-                style={{ maxHeight: "calc(100vh - 140px)" }}
+                style={{ maxHeight: imageMaxHeight }}
                 sizes="(max-width: 768px) 100vw, 1200px"
                 priority
                 placeholder="blur"
@@ -258,6 +267,45 @@ export const ImageLightbox = ({
               {current.title && <p className="text-white text-sm tracking-wide">
                 {current.title}
               </p>}
+              {showQuote && (
+                <div className="mt-4 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+                  <a
+                    href={getDownloadImageURL(current.image)}
+                    download
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-3 text-xs uppercase tracking-wider text-white/70 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    aria-label={
+                      current.title
+                        ? `Baixar imagem de ${current.title}`
+                        : "Baixar imagem desta arte"
+                    }
+                  >
+                    <ArrowDownTrayIcon className="size-4" aria-hidden="true" />
+                    Baixar imagem
+                  </a>
+                  <a
+                    href={getAvailableWorkWhatsAppUrl(current.title, current.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center justify-center gap-2 border border-white/30 px-4 py-3 text-xs uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    aria-label={
+                      current.title
+                        ? `Solicitar orçamento para ${current.title} pelo WhatsApp`
+                        : "Solicitar orçamento para esta arte pelo WhatsApp"
+                    }
+                  >
+                    <FaWhatsapp size={16} aria-hidden="true" />
+                    Orçar esta arte
+                  </a>
+                </div>
+              )}
+              {showQuote && (
+                <p className="mt-3 text-xs text-white/40">
+                  Dica: baixe a imagem e anexe na conversa para agilizar o
+                  orçamento.
+                </p>
+              )}
             </figcaption>
           </figure>
 

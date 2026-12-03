@@ -14,6 +14,7 @@ interface PortfolioGalleryProps {
   galleryLabel?: string;
   emptyMessage?: string;
   showCategory?: boolean;
+  showQuote?: boolean;
 }
 
 export const PortfolioGallery = ({
@@ -24,6 +25,7 @@ export const PortfolioGallery = ({
   galleryLabel = "Itens do portfólio",
   emptyMessage = "Nenhum trabalho encontrado nesta categoria.",
   showCategory = true,
+  showQuote = false,
 }: PortfolioGalleryProps) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -87,6 +89,7 @@ export const PortfolioGallery = ({
         onClose={() => setLightboxIndex(null)}
         onNavigate={setLightboxIndex}
         showCategory={showCategory}
+        showQuote={showQuote}
       />
     </>
   );

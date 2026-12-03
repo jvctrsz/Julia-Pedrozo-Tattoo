@@ -5,14 +5,20 @@ import Image from "next/image";
 import {
   ArrowRightIcon,
   ArrowUpTrayIcon,
+  ArrowDownTrayIcon,
+  MagnifyingGlassIcon,
   TrashIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import useSWR from "swr";
 import api from "@/src/lib/api";
 import { classNames } from "@/src/miscellaneous";
-import { optimizeImage } from "@/src/Utils/cloudinaryOptimization";
 import {
+  optimizeImage,
+  getDownloadImageURL,
+} from "@/src/Utils/cloudinaryOptimization";
+import {
+  getWorkCode,
   WorkCategory,
   WorkImage,
   WorkType,
@@ -49,7 +55,7 @@ export default function AdminWorkManager({
     error: imagesError,
     isLoading: loadingImages,
     mutate,
-  } = useSWR<WorkImage[]>(`/images?type=${type}`);
+  } = useSWR<WorkImage[]>(`/images?type=${type}&limit=100`);
 
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -57,12 +63,24 @@ export default function AdminWorkManager({
   const [category, setCategory] = useState<WorkCategory>(WORK_CATEGORIES[0]);
   const [uploading, setUploading] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<WorkImage | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const confirmDeleteRef = useRef<HTMLButtonElement>(null);
   const deleteTriggerRef = useRef<HTMLButtonElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase();
+  const filteredImages = images.filter((image) => {
+    if (!normalizedSearchTerm) return true;
+
+    return [image.title, image.id, image.url]
+      .filter(Boolean)
+      .join(" ")
+      .toLocaleLowerCase()
+      .includes(normalizedSearchTerm);
+  });
 
   useEffect(
     () => () => {
@@ -355,6 +373,38 @@ export default function AdminWorkManager({
             {listTitle} <span className="text-black/20">({images.length})</span>
           </h3>
 
+          {type === "disponivel" && (
+            <div className="mb-6">
+              <label
+                htmlFor="available-work-search"
+                className="block text-xs uppercase tracking-widest text-black/40 mb-3"
+              >
+                Buscar arte
+              </label>
+              <div className="relative">
+                <MagnifyingGlassIcon
+                  className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-black/35"
+                  aria-hidden="true"
+                />
+                <input
+                  id="available-work-search"
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder="Nome, código ou arquivo"
+                  aria-controls="available-works-list"
+                  className="w-full border border-black/20 py-3 pl-11 pr-4 text-sm text-black placeholder:text-black/25 focus:border-black/60 focus:outline-none transition-colors"
+                />
+              </div>
+              {searchTerm && (
+                <p className="mt-2 text-xs text-black/40" aria-live="polite">
+                  {filteredImages.length} resultado
+                  {filteredImages.length === 1 ? "" : "s"}
+                </p>
+              )}
+            </div>
+          )}
+
           {imagesError ? (
             <div
               role="alert"
@@ -375,9 +425,13 @@ export default function AdminWorkManager({
             <p className="text-black/30 text-sm text-center py-24">
               {emptyMessage}
             </p>
+          ) : filteredImages.length === 0 ? (
+            <p className="text-black/30 text-sm text-center py-24">
+              Nenhuma arte encontrada para essa busca.
+            </p>
           ) : (
-            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {images.map((image) => (
+            <ul id="available-works-list" className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {filteredImages.map((image) => (
                 <li key={image.id} className="relative">
                   <div className="relative aspect-3/4 bg-black/5 overflow-hidden">
                     <Image
@@ -405,22 +459,50 @@ export default function AdminWorkManager({
                     <dd className="text-black text-sm truncate">
                       {image.title}
                     </dd>
+                    {type === "disponivel" && (
+                      <>
+                        <dt className="sr-only">Código</dt>
+                        <dd className="text-black/35 text-xs truncate">
+                          Código: {getWorkCode(image.id)}
+                        </dd>
+                      </>
+                    )}
                   </dl>
-                  <button
-                    type="button"
-                    onClick={(event) =>
-                      requestDelete(image, event.currentTarget)
-                    }
-                    disabled={deletingId === image.id}
-                    aria-haspopup="dialog"
-                    aria-label={
-                      image.title ? `Excluir ${image.title}` : "Excluir imagem"
-                    }
-                    className="mt-3 inline-flex min-h-10 items-center gap-2 border border-black/20 px-3 py-2 text-xs uppercase tracking-widest text-black/60 transition-colors hover:border-red-600 hover:text-red-600 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-wait disabled:opacity-40"
-                  >
-                    <TrashIcon className="size-4" aria-hidden="true" />
-                    {deletingId === image.id ? "Excluindo..." : "Excluir"}
-                  </button>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {type === "disponivel" && (
+                      <a
+                        href={getDownloadImageURL(image.url)}
+                        download
+                        aria-label={
+                          image.title
+                            ? `Baixar ${image.title}`
+                            : "Baixar arte disponível"
+                        }
+                        className="inline-flex min-h-10 items-center gap-2 border border-black/20 px-3 py-2 text-xs uppercase tracking-widest text-black/60 transition-colors hover:border-black hover:text-black focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-black"
+                      >
+                        <ArrowDownTrayIcon
+                          className="size-4"
+                          aria-hidden="true"
+                        />
+                        Baixar
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(event) =>
+                        requestDelete(image, event.currentTarget)
+                      }
+                      disabled={deletingId === image.id}
+                      aria-haspopup="dialog"
+                      aria-label={
+                        image.title ? `Excluir ${image.title}` : "Excluir imagem"
+                      }
+                      className="inline-flex min-h-10 items-center gap-2 border border-black/20 px-3 py-2 text-xs uppercase tracking-widest text-black/60 transition-colors hover:border-red-600 hover:text-red-600 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-wait disabled:opacity-40"
+                    >
+                      <TrashIcon className="size-4" aria-hidden="true" />
+                      {deletingId === image.id ? "Excluindo..." : "Excluir"}
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>
