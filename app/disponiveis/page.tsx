@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARED_OPEN_GRAPH } from "@/src/config";
 import PageHeader from "../Components/PageHeader";
 import { WorksGrid } from "../Components/portfolio/PortfolioGrid";
 import ContactWhatsAppCTA from "../Components/contact/ContactWhatsAppCTA";
@@ -12,12 +13,11 @@ export const metadata: Metadata = {
     canonical: "/disponiveis",
   },
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Artes disponíveis | Julia Pedrozo Tattoo",
     description:
       "Conheça as artes autorais de Julia Pedrozo disponíveis para tatuagem em Sinop, MT.",
     url: "/disponiveis",
-    type: "website",
-    locale: "pt_BR",
   },
 };
 

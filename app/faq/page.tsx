@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARED_OPEN_GRAPH } from "@/src/config";
 import PageHeader from "../Components/PageHeader";
 import { FAQList } from "../Components/faq/FAQList";
 import { FAQCta } from "../Components/faq/FAQCta";
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
     "julia pedrozo",
   ],
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Dúvidas Frequentes | Julia Pedrozo Tattoo",
     description:
       "Tire suas dúvidas sobre orçamento, agendamento, cuidados pós-tattoo e estilos disponíveis com Julia Pedrozo em Sinop - MT.",
-    type: "website",
-    locale: "pt_BR",
+    url: "/faq",
   },
 };
 
