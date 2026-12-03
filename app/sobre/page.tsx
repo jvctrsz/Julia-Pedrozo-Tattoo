@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARED_OPEN_GRAPH } from "@/src/config";
 import PageHeader from "../Components/PageHeader";
 import { AboutTrajectorySection } from "../Components/about/AboutTrajectorySection";
 import { AboutSpecializationsSection } from "../Components/about/AboutSpecializationsSection";
@@ -22,11 +23,11 @@ export const metadata: Metadata = {
     "old school",
   ],
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Sobre | Julia Pedrozo Tattoo",
     description:
       "Conheça a trajetória de Julia Pedrozo, tatuadora especialista em Blackwork e Fine Line em Sinop, MT. Também atende Anime, Old School e Floral.",
-    type: "website",
-    locale: "pt_BR",
+    url: "/sobre",
   },
 };
 

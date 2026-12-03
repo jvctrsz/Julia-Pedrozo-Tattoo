@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARED_OPEN_GRAPH } from "@/src/config";
 import PageHeader from "../Components/PageHeader";
 import ContactInfoSection from "../Components/contact/ContactInfoSection";
 import ContactStudioPhoto from "../Components/contact/ContactStudioPhoto";
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
     "studio tattoo sinop mt",
   ],
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Contatos | Julia Pedrozo Tattoo",
     description:
       "Entre em contato com Julia Pedrozo para agendar sua tatuagem em Sinop, MT.",
-    type: "website",
-    locale: "pt_BR",
+    url: "/contatos",
   },
 };
 
