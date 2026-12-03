@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
     ],
   },
   allowedDevOrigins: ["192.168.3.11", "192.168.3.35"],
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;
