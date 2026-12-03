@@ -146,7 +146,7 @@ export const ImageLightbox = ({
   const current = currentIndex !== null ? items[currentIndex] : null;
   const isCloudinary = current?.image.includes("res.cloudinary.com");
   const imageMaxHeight = showQuote
-    ? "calc(100dvh - 260px)"
+    ? "calc(100dvh - 290px)"
     : "calc(100vh - 140px)";
 
   return (
@@ -299,6 +299,12 @@ export const ImageLightbox = ({
                     Orçar esta arte
                   </a>
                 </div>
+              )}
+              {showQuote && (
+                <p className="mt-3 text-xs text-white/40">
+                  Dica: baixe a imagem e anexe na conversa para agilizar o
+                  orçamento.
+                </p>
               )}
             </figcaption>
           </figure>
