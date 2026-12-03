@@ -55,7 +55,7 @@ export const WorkCard = ({
       <div
         aria-hidden="true"
         className={classNames(
-          "absolute inset-0 transition-opacity duration-500",
+          "absolute inset-0 z-10 transition-opacity duration-500",
           isLoaded ? "opacity-0 pointer-events-none" : "opacity-100 shimmer",
         )}
       />
@@ -77,13 +77,13 @@ export const WorkCard = ({
               : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           }
           className={classNames(
-            "object-cover transition-all duration-700",
-            isLoaded ? "opacity-100" : "opacity-0",
+            "object-cover opacity-100 transition-all duration-700",
             isFeatured ? "group-hover:scale-105" : "group-hover:scale-110",
           )}
           placeholder={!isCloudinary ? "blur" : undefined}
           blurDataURL={!isCloudinary ? LOCAL_BLUR_DATA_URL : undefined}
           onLoad={() => setIsLoaded(true)}
+          onError={() => setIsLoaded(true)}
           loading="lazy"
         />
         <figcaption

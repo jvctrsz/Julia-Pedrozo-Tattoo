@@ -9,5 +9,19 @@ export const AVAILABLE_WORKS_WHATSAPP_MESSAGE = encodeURIComponent(
 );
 export const AVAILABLE_WORKS_WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${AVAILABLE_WORKS_WHATSAPP_MESSAGE}`;
 
+export function getAvailableWorkWhatsAppUrl(
+  title: string | undefined,
+  workId: string | number,
+) {
+  const workName = title ? `"${title}"` : "esta arte disponível";
+  const workCode = String(workId).slice(0, 8);
+
+  const safeMessage = encodeURIComponent(
+    `Olá, Julia! Gostaria de fazer um orçamento para a arte ${workName}.\nCódigo da arte: ${workCode}. Vou anexar a imagem nesta conversa.`,
+  );
+
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${safeMessage}`;
+}
+
 export const INSTAGRAM_HANDLE = "@jpyotattoo";
 export const INSTAGRAM_URL = "https://www.instagram.com/jpyotattoo/";
