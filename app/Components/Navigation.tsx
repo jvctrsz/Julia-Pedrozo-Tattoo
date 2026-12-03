@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -9,7 +9,33 @@ import { classNames } from "@/src/miscellaneous";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMenuHidden, setIsMenuHidden] = useState(true);
   const pathname = usePathname();
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname);
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  const toggleMenu = () => {
+    if (!isOpen) setIsMenuHidden(false);
+    setIsOpen(!isOpen);
+  };
 
   const navLinks = [
     { path: "/", label: "Home" },
@@ -22,6 +48,7 @@ const Navigation = () => {
 
   return (
     <nav
+      aria-label="Principal"
       className={classNames(
         "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
         "bg-black/90 backdrop-blur-sm",
@@ -57,7 +84,8 @@ const Navigation = () => {
           </ul>
 
           <button
-            onClick={() => setIsOpen(!isOpen)}
+            ref={menuButtonRef}
+            onClick={toggleMenu}
             className="md:hidden inline-flex size-10 items-center justify-center text-white"
             aria-label="Menu de navegação"
             aria-expanded={isOpen}
@@ -71,33 +99,35 @@ const Navigation = () => {
           </button>
         </div>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden overflow-hidden border-t border-white/10"
-            >
-              <ul id="mobile-menu" className="flex flex-col gap-4 pt-6 pb-4">
-                {navLinks.map((link) => (
-                  <li key={link.path}>
-                    <Link
-                      href={link.path}
-                      className={classNames(
-                        "text-sm uppercase tracking-wider transition-colors",
-                        pathname === link.path ? "text-white" : "text-white/60",
-                      )}
-                      aria-current={pathname === link.path ? "page" : undefined}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <motion.div
+          initial={false}
+          animate={
+            isOpen
+              ? { opacity: 1, height: "auto" }
+              : { opacity: 0, height: 0 }
+          }
+          onAnimationComplete={() => setIsMenuHidden(!isOpen)}
+          hidden={isMenuHidden}
+          className="md:hidden overflow-hidden border-t border-white/10"
+        >
+          <ul id="mobile-menu" className="flex flex-col gap-4 pt-6 pb-4">
+            {navLinks.map((link) => (
+              <li key={link.path}>
+                <Link
+                  href={link.path}
+                  onClick={() => setIsOpen(false)}
+                  className={classNames(
+                    "text-sm uppercase tracking-wider transition-colors",
+                    pathname === link.path ? "text-white" : "text-white/60",
+                  )}
+                  aria-current={pathname === link.path ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </nav>
   );
