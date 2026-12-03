@@ -19,10 +19,15 @@ export async function GET(req: NextRequest) {
   }
 
   const type = requestedType ?? DEFAULT_WORK_TYPE;
+  const limitParam = req.nextUrl.searchParams.get("limit");
+  const requestedLimit = Number(limitParam);
+  const take = limitParam && Number.isInteger(requestedLimit)
+    ? Math.min(Math.max(requestedLimit, 1), 100)
+    : 20;
   const images = await prisma.image.findMany({
     where: { type: WORK_TYPE_CONFIG[type].databaseValue },
     orderBy: { createdAt: "desc" },
-    take: 20,
+    take,
   });
 
   return NextResponse.json(images);

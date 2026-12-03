@@ -41,3 +41,18 @@ export function getCloudinaryBlurURL(url: string): string {
 
   return `${parts[0]}${uploadSegment}e_blur:2000,q_1,w_20/${publicId}`;
 }
+
+export function getDownloadImageURL(url: string): string {
+  if (!url || !url.includes("res.cloudinary.com")) {
+    return url;
+  }
+
+  const uploadSegment = "/upload/";
+  const parts = url.split(uploadSegment);
+
+  if (parts.length !== 2) {
+    return url;
+  }
+
+  return `${parts[0]}${uploadSegment}fl_attachment/${parts[1]}`;
+}
