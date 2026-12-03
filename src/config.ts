@@ -19,7 +19,7 @@ export function getAvailableWorkWhatsAppUrl(
   const workCode = getWorkCode(workId);
 
   const safeMessage = encodeURIComponent(
-    `Olá, Julia! Gostaria de fazer um orçamento para a arte ${workName}.\nCódigo da arte: ${workCode}. Vou anexar a imagem nesta conversa.`,
+    `Olá, Julia! Gostaria de fazer um orçamento para a arte ${workName}.\nCódigo da arte: ${workCode}.`,
   );
 
   return `https://wa.me/${WHATSAPP_PHONE}?text=${safeMessage}`;

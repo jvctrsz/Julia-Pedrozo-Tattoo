@@ -270,6 +270,20 @@ export const ImageLightbox = ({
               {showQuote && (
                 <div className="mt-4 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
                   <a
+                    href={getDownloadImageURL(current.image)}
+                    download
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-3 text-xs uppercase tracking-wider text-white/70 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    aria-label={
+                      current.title
+                        ? `Baixar imagem de ${current.title}`
+                        : "Baixar imagem desta arte"
+                    }
+                  >
+                    <ArrowDownTrayIcon className="size-4" aria-hidden="true" />
+                    Baixar imagem
+                  </a>
+                  <a
                     href={getAvailableWorkWhatsAppUrl(current.title, current.id)}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -283,20 +297,6 @@ export const ImageLightbox = ({
                   >
                     <FaWhatsapp size={16} aria-hidden="true" />
                     Orçar esta arte
-                  </a>
-                  <a
-                    href={getDownloadImageURL(current.image)}
-                    download
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-3 text-xs uppercase tracking-wider text-white/70 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    aria-label={
-                      current.title
-                        ? `Baixar imagem de ${current.title}`
-                        : "Baixar imagem desta arte"
-                    }
-                  >
-                    <ArrowDownTrayIcon className="size-4" aria-hidden="true" />
-                    Baixar imagem
                   </a>
                 </div>
               )}
