@@ -18,6 +18,7 @@ import {
   getDownloadImageURL,
 } from "@/src/Utils/cloudinaryOptimization";
 import {
+  getWorkCode,
   WorkCategory,
   WorkImage,
   WorkType,
@@ -462,7 +463,7 @@ export default function AdminWorkManager({
                       <>
                         <dt className="sr-only">Código</dt>
                         <dd className="text-black/35 text-xs truncate">
-                          Código: {image.id.slice(0, 8)}
+                          Código: {getWorkCode(image.id)}
                         </dd>
                       </>
                     )}

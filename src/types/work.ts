@@ -37,6 +37,10 @@ export interface WorkGalleryItem {
   category?: string;
 }
 
+export function getWorkCode(id: string | number): string {
+  return String(id).slice(-8).toUpperCase();
+}
+
 export function isWorkType(value: unknown): value is WorkType {
   return typeof value === "string" && Object.hasOwn(WORK_TYPE_CONFIG, value);
 }
