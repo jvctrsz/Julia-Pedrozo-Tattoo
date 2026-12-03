@@ -5,7 +5,7 @@ import AdminPanel from "./_components/AdminPanel";
 import { verifyToken } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Admin — Julia Pedrozo Tattoo",
+  title: "Admin",
   robots: { index: false, follow: false },
 };
 

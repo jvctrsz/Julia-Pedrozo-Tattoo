@@ -5,7 +5,10 @@ import ContactStudioPhoto from "../Components/contact/ContactStudioPhoto";
 import ContactWhatsAppCTA from "../Components/contact/ContactWhatsAppCTA";
 
 export const metadata: Metadata = {
-  title: "Contatos | Julia Pedrozo Tattoo",
+  title: "Contatos",
+  alternates: {
+    canonical: "/contatos",
+  },
   description:
     "Entre em contato com Julia Pedrozo para agendar sua tatuagem em Sinop, MT. Atendimentos de segunda a sábado.",
   keywords: [

@@ -5,7 +5,10 @@ import { AboutSpecializationsSection } from "../Components/about/AboutSpecializa
 import { AboutStudioSection } from "../Components/about/AboutStudioSection";
 
 export const metadata: Metadata = {
-  title: "Sobre | Julia Pedrozo Tattoo",
+  title: "Sobre",
+  alternates: {
+    canonical: "/sobre",
+  },
   description:
     "Conheça a trajetória de Julia Pedrozo, tatuadora especialista em Blackwork e Fine Line em Sinop, MT. Também atende Anime, Old School e Floral.",
   keywords: [

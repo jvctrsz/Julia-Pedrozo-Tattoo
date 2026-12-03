@@ -16,7 +16,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://juliapedrozotattoo.com.br"),
+  metadataBase: new URL("https://www.juliapedrozotattoo.com.br"),
   title: {
     default: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT",
     template: "%s | Julia Pedrozo Tattoo",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT",
     description:
       "Portfólio de Julia Pedrozo, tatuadora especialista em Fine Line, Blackwork e outros estilos em Sinop - MT.",
-    url: "https://juliapedrozotattoo.com.br",
+    url: "https://www.juliapedrozotattoo.com.br",
     siteName: "Julia Pedrozo Tattoo",
     locale: "pt_BR",
     type: "website",
@@ -58,9 +58,6 @@ export const metadata: Metadata = {
     description:
       "Tatuadora especialista em Fine Line e Blackwork em Sinop - MT.",
     images: ["/og-image.jpg"],
-  },
-  alternates: {
-    canonical: "https://juliapedrozotattoo.com.br",
   },
 };
 
@@ -90,10 +87,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "WebSite",
-                  "@id": "https://juliapedrozotattoo.com.br/#website",
+                  "@id": "https://www.juliapedrozotattoo.com.br/#website",
                   name: "Julia Pedrozo Tattoo",
                   alternateName: "Julia Pedrozo",
-                  url: "https://juliapedrozotattoo.com.br",
+                  url: "https://www.juliapedrozotattoo.com.br",
                 }),
               }}
             />
@@ -103,11 +100,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": ["TattooParlor", "LocalBusiness"],
-                  "@id": "https://juliapedrozotattoo.com.br/#business",
+                  "@id": "https://www.juliapedrozotattoo.com.br/#business",
                   name: "Julia Pedrozo Tattoo",
                   alternateName: "Julia Pedrozo",
-                  image: "https://juliapedrozotattoo.com.br/og-image.jpg",
-                  url: "https://juliapedrozotattoo.com.br",
+                  image: "https://www.juliapedrozotattoo.com.br/og-image.jpg",
+                  url: "https://www.juliapedrozotattoo.com.br",
                   telephone: `+${WHATSAPP_PHONE}`,
                   address: {
                     "@type": "PostalAddress",
