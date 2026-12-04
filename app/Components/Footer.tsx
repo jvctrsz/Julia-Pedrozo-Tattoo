@@ -63,7 +63,7 @@ const Footer = () => {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/60 hover:text-white transition-colors hover:scale-110"
+                className="-m-2 inline-flex p-2 text-white/60 hover:text-white transition-colors hover:scale-110"
                 aria-label="Instagram de Julia Pedrozo"
               >
                 <FaInstagram />
@@ -73,7 +73,7 @@ const Footer = () => {
             <li>
               <a
                 href={WHATSAPP_URL}
-                className="text-white/60 hover:text-white transition-colors hover:scale-110"
+                className="-m-2 inline-flex p-2 text-white/60 hover:text-white transition-colors hover:scale-110"
                 aria-label="WhatsApp de Julia Pedrozo"
               >
                 <FaWhatsapp />
@@ -82,7 +82,7 @@ const Footer = () => {
           </ul>
         </div>
       </div>
-      <small className="block py-8 text-center text-white/60 text-sm">
+      <small className="block pt-8 pb-24 text-center text-white/60 text-sm">
         &copy; {new Date().getFullYear()} JULIA PEDROZO. Todos os direitos reservados.
       </small>
     </footer>

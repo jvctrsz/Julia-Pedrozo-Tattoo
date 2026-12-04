@@ -311,7 +311,7 @@ export const ImageLightbox = ({
 
           <nav
             aria-label="Navegação entre imagens"
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 hidden sm:flex items-center"
           >
             {items.map((_, i) => (
               <button
@@ -323,13 +323,17 @@ export const ImageLightbox = ({
                 }}
                 aria-label={`Ir para imagem ${i + 1}`}
                 aria-current={i === currentIndex ? "true" : undefined}
-                className={classNames(
-                  "transition-all duration-300 cursor-pointer",
-                  i === currentIndex
-                    ? "w-6 h-1.5 bg-white"
-                    : "w-1.5 h-1.5 bg-white/30 hover:bg-white/60",
-                )}
-              />
+                className="group flex h-6 min-w-6 items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={classNames(
+                    "block h-1.5 transition-all duration-300",
+                    i === currentIndex
+                      ? "w-6 bg-white"
+                      : "w-1.5 bg-white/30 group-hover:bg-white/60",
+                  )}
+                />
+              </button>
             ))}
           </nav>
         </motion.div>

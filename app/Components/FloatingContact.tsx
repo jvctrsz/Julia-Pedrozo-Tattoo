@@ -10,7 +10,7 @@ export const FloatingContact = () => {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-8 right-8 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition-colors"
+      className="fixed bottom-8 right-8 z-50 bg-green-700 hover:bg-green-800 text-white p-4 rounded-full shadow-lg transition-colors"
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
       initial={{ opacity: 0, scale: 0 }}
