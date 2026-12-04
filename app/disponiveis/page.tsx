@@ -43,7 +43,7 @@ export default function AvailableWorksPage() {
           <ContactWhatsAppCTA
             title="Gostou de"
             subTitle="uma arte?"
-            description="Fale comigo pelo WhatsApp, envie o nome da arte e conversamos sobre tamanho, aplicação e agendamento."
+            description="Abra a arte que você gostou e selecione “Orçar esta arte”: a mensagem já vai com o código dela. Se preferir, fale comigo direto pelo WhatsApp e conversamos sobre tamanho, aplicação e agendamento."
             href={AVAILABLE_WORKS_WHATSAPP_URL}
             buttonLabel="Tenho interesse em uma arte"
           />
