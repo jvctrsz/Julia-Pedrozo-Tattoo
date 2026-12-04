@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Didot", serif;
+}
+
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
