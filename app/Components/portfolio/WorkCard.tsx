@@ -89,7 +89,7 @@ export const WorkCard = ({
         />
         <figcaption
           className={classNames(
-            "absolute inset-0 flex flex-col justify-end p-6 bg-linear-to-t opacity-0 group-hover:opacity-100 transition-opacity duration-300",
+            "absolute inset-0 flex flex-col justify-end p-6 bg-linear-to-t transition-opacity duration-300 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100",
             isFeatured
               ? "from-black/80 to-transparent"
               : "from-black/90 via-black/40 to-transparent",

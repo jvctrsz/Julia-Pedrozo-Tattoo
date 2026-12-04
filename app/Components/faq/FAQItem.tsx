@@ -17,7 +17,7 @@ const FAQItem = ({ question, answer, isOpen, onToggle }: FAQItemProps) => {
         <button
           id={`faq-btn-${question.replace(/\s+/g, "-").toLowerCase()}`}
           onClick={onToggle}
-          className="w-full py-6 flex items-start justify-between gap-4 text-left hover:opacity-70 transition-opacity"
+          className="w-full py-6 pr-16 lg:pr-0 flex items-start justify-between gap-4 text-left hover:opacity-70 transition-opacity"
           aria-expanded={isOpen}
           aria-controls={`faq-content-${question.replace(/\s+/g, "-").toLowerCase()}`}
         >
