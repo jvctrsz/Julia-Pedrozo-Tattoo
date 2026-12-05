@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "../Reveal";
 
 export const FAQCta = () => {
@@ -20,12 +21,12 @@ export const FAQCta = () => {
             Não encontrou o que precisava? Entre em contato e respondo
             pessoalmente.
           </p>
-          <a
+          <Link
             href="/contatos"
             className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 text-sm uppercase tracking-wider hover:bg-black/80 transition-colors"
           >
             Entre em contato
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

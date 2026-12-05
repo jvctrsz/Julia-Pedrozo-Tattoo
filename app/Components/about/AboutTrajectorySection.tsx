@@ -7,20 +7,14 @@ import Image from "next/image";
 import tattooPrincipal from "@/public/images/tattoo-principal.webp";
 import { classNames } from "@/src/miscellaneous";
 
-const calculateExperienceYears = () => {
-  const startDate = new Date(2022, 7, 1);
-  const today = new Date();
-  let years = today.getFullYear() - startDate.getFullYear();
-  const m = today.getMonth() - startDate.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < startDate.getDate())) {
-    years--;
-  }
-  return years;
-};
+interface AboutTrajectorySectionProps {
+  yearsOfExperience: number;
+}
 
-export const AboutTrajectorySection = () => {
+export const AboutTrajectorySection = ({
+  yearsOfExperience,
+}: AboutTrajectorySectionProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const yearsOfExperience = calculateExperienceYears();
 
   return (
     <section aria-labelledby="trajectory-title" className="py-24 lg:py-32">
