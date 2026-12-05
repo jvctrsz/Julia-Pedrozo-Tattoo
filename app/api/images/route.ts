@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAuthenticated } from "@/lib/auth";
+import { isAuthenticated, isSameOrigin } from "@/lib/auth";
 import {
   DEFAULT_WORK_TYPE,
   isPublicIdForWorkType,
@@ -34,6 +34,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSameOrigin(req)) {
+    return NextResponse.json({ error: "Origem não permitida" }, { status: 403 });
+  }
+
   if (!(await isAuthenticated(req))) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
