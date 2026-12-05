@@ -12,16 +12,6 @@ export const metadata: Metadata = {
   },
   description:
     "Conheça a trajetória de Julia Pedrozo, tatuadora especialista em Blackwork e Fine Line em Sinop, MT. Também atende Anime, Old School e Floral.",
-  keywords: [
-    "sobre julia pedrozo",
-    "tatuadora sinop",
-    "trajetória tatuagem",
-    "studio tattoo sinop",
-    "blackwork",
-    "fine line",
-    "anime tattoo",
-    "old school",
-  ],
   openGraph: {
     ...SHARED_OPEN_GRAPH,
     title: "Sobre | Julia Pedrozo Tattoo",

@@ -25,14 +25,6 @@ export const metadata: Metadata = {
   description:
     "Portfólio de Julia Pedrozo, tatuadora especialista em Fine Line, Blackwork e outros estilos em Sinop - MT. Agende sua sessão.",
   applicationName: "Julia Pedrozo Tattoo",
-  keywords: [
-    "tatuadora em Sinop",
-    "tattoo Sinop",
-    "fine line",
-    "blackwork",
-    "tatuagem feminina",
-    "Julia Pedrozo Tattoo",
-  ],
   authors: [{ name: "Julia Pedrozo" }],
   creator: "Julia Pedrozo",
   publisher: "Julia Pedrozo Tattoo",

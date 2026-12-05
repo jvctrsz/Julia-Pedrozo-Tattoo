@@ -12,12 +12,6 @@ export const metadata: Metadata = {
   },
   description:
     "Entre em contato com Julia Pedrozo para agendar sua tatuagem em Sinop, MT. Atendimentos de segunda a sábado.",
-  keywords: [
-    "contato tatuagem sinop",
-    "agendar tatuagem",
-    "julia pedrozo contato",
-    "studio tattoo sinop mt",
-  ],
   openGraph: {
     ...SHARED_OPEN_GRAPH,
     title: "Contatos | Julia Pedrozo Tattoo",
