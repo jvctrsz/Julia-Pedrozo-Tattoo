@@ -4,6 +4,9 @@ import PageHeader from "../Components/PageHeader";
 import { WorksGrid } from "../Components/portfolio/PortfolioGrid";
 import ContactWhatsAppCTA from "../Components/contact/ContactWhatsAppCTA";
 import { AVAILABLE_WORKS_WHATSAPP_URL } from "@/src/config";
+import { getGalleryItems } from "@/lib/works";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Artes disponíveis",
@@ -21,7 +24,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AvailableWorksPage() {
+export default async function AvailableWorksPage() {
+  const items = await getGalleryItems("disponivel");
+
   return (
     <>
       <PageHeader
@@ -31,6 +36,7 @@ export default function AvailableWorksPage() {
       />
       <WorksGrid
         type="disponivel"
+        items={items}
         galleryLabel="Artes disponíveis para tatuagem"
         emptyMessage="Nenhuma arte disponível no momento."
       />

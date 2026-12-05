@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { cloudinary } from "@/lib/cloudinary";
 import { isAuthenticated, isSameOrigin } from "@/lib/auth";
@@ -26,8 +27,15 @@ export async function DELETE(
     );
   }
 
-  await cloudinary.uploader.destroy(image.publicId);
   await prisma.image.delete({ where: { id } });
+  revalidatePath("/portfolio");
+  revalidatePath("/disponiveis");
+
+  try {
+    await cloudinary.uploader.destroy(image.publicId);
+  } catch (error) {
+    console.error(`Falha ao apagar ${image.publicId} no Cloudinary`, error);
+  }
 
   return NextResponse.json({ ok: true });
 }

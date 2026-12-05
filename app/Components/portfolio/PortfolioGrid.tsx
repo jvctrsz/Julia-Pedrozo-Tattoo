@@ -1,13 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import useSWR from "swr";
 import { classNames } from "@/src/miscellaneous";
-import { featuredWorks } from "@/src/Utils/mockData";
 import {
   MAIN_WORK_CATEGORIES,
   WorkGalleryItem,
-  WorkImage,
   WorkType,
   WORK_CATEGORIES,
 } from "@/src/types/work";
@@ -15,7 +12,7 @@ import { PortfolioGallery } from "./PortfolioGallery";
 
 interface WorksGridProps {
   type: WorkType;
-  staticItems?: WorkGalleryItem[];
+  items: WorkGalleryItem[];
   galleryLabel: string;
   emptyMessage: string;
 }
@@ -24,43 +21,24 @@ const categories = ["Todos", ...WORK_CATEGORIES];
 
 export const WorksGrid = ({
   type,
-  staticItems = [],
+  items,
   galleryLabel,
   emptyMessage,
 }: WorksGridProps) => {
   const [activeFilter, setActiveFilter] = useState("Todos");
   const showFilters = type === "realizado";
-  const { data, error, isLoading } = useSWR<WorkImage[]>(
-    `/images?type=${type}&limit=100`,
-  );
-
-  const databaseItems: WorkGalleryItem[] = useMemo(
-    () =>
-      (data ?? []).map((image) => ({
-        id: image.id,
-        image: image.url,
-        ...(image.title ? { title: image.title } : {}),
-        ...(image.category ? { category: image.category } : {}),
-      })),
-    [data],
-  );
-
-  const allItems = useMemo(
-    () => [...staticItems, ...databaseItems],
-    [databaseItems, staticItems],
-  );
 
   const filteredItems = useMemo(() => {
-    if (type === "disponivel") return allItems;
-    if (activeFilter === "Todos") return allItems;
+    if (type === "disponivel") return items;
+    if (activeFilter === "Todos") return items;
     if (activeFilter === "Outros") {
-      return allItems.filter(
+      return items.filter(
         (item) =>
           !item.category || !MAIN_WORK_CATEGORIES.includes(item.category),
       );
     }
-    return allItems.filter((item) => item.category === activeFilter);
-  }, [allItems, activeFilter, type]);
+    return items.filter((item) => item.category === activeFilter);
+  }, [items, activeFilter, type]);
 
   return (
     <section className="pt-20 lg:pt-28">
@@ -88,11 +66,6 @@ export const WorksGrid = ({
                   </button>
                 </li>
               ))}
-              {isLoading && (
-                <li className="ml-auto text-black/30 text-xs uppercase tracking-widest animate-pulse hidden sm:block">
-                  Sincronizando...
-                </li>
-              )}
             </ul>
           </div>
         </nav>
@@ -101,8 +74,6 @@ export const WorksGrid = ({
       <PortfolioGallery
         filteredItems={filteredItems}
         activeFilter={activeFilter}
-        isLoading={isLoading}
-        hasError={Boolean(error)}
         galleryLabel={galleryLabel}
         emptyMessage={emptyMessage}
         showCategory={showFilters}
@@ -112,13 +83,4 @@ export const WorksGrid = ({
   );
 };
 
-export const PortfolioGrid = () => (
-  <WorksGrid
-    type="realizado"
-    staticItems={featuredWorks}
-    galleryLabel="Itens do portfólio"
-    emptyMessage="Nenhum trabalho encontrado nesta categoria."
-  />
-);
-
-export default PortfolioGrid;
+export default WorksGrid;

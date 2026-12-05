@@ -319,6 +319,7 @@ export default function AdminWorkManager({
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="Ex: Flor de Lótus"
+                  maxLength={100}
                   required
                   className="w-full border border-black/20 text-black px-4 py-3 text-sm placeholder:text-black/20 focus:outline-none focus:border-black/60 transition-colors"
                 />
