@@ -36,8 +36,8 @@ export default function AdminPanel() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-16">
-      <header className="sticky top-16 z-40 border-b border-black/10 bg-white">
+    <div className="min-h-screen bg-white">
+      <header className="sticky top-0 z-40 border-b border-black/10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div>
             <p className="text-black/60 text-xs uppercase tracking-[0.3em]">

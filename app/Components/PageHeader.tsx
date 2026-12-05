@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "motion/react";
-
 interface PageHeaderProps {
   title: string;
   subTitle: string;
@@ -15,12 +11,7 @@ const PageHeader = ({ page, subTitle, title }: PageHeaderProps) => {
       className="bg-neutral-50 pt-36 pb-12 lg:pt-40 lg:pb-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-          style={{ fontFamily: "'Didot', serif" }}
-        >
+        <div style={{ fontFamily: "'Didot', serif" }}>
           <div className="flex items-center gap-4 mb-8">
             <span className="text-black/60 text-xs uppercase tracking-[0.4em]">
               {page}
@@ -38,7 +29,7 @@ const PageHeader = ({ page, subTitle, title }: PageHeaderProps) => {
           >
             {title} <span className="font-light text-black/50">{subTitle}</span>
           </h1>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

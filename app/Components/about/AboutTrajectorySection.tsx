@@ -1,36 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import SectionTitle from "../SectionTitle";
+import Reveal from "../Reveal";
 import Image from "next/image";
 import tattooPrincipal from "@/public/images/tattoo-principal.webp";
 import { classNames } from "@/src/miscellaneous";
 
-const calculateExperienceYears = () => {
-  const startDate = new Date(2022, 7, 1);
-  const today = new Date();
-  let years = today.getFullYear() - startDate.getFullYear();
-  const m = today.getMonth() - startDate.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < startDate.getDate())) {
-    years--;
-  }
-  return years;
-};
+interface AboutTrajectorySectionProps {
+  yearsOfExperience: number;
+}
 
-export const AboutTrajectorySection = () => {
+export const AboutTrajectorySection = ({
+  yearsOfExperience,
+}: AboutTrajectorySectionProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const yearsOfExperience = calculateExperienceYears();
 
   return (
     <section aria-labelledby="trajectory-title" className="py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <motion.figure
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <Reveal
+            as="figure"
             className="relative aspect-3/4 overflow-hidden m-0"
           >
             <div
@@ -53,14 +44,9 @@ export const AboutTrajectorySection = () => {
               priority
               onLoad={() => setIsLoaded(true)}
             />
-          </motion.figure>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <Reveal>
             <SectionTitle id="trajectory-title" title="Minha" subTitle="Trajetória" />
             <div className="space-y-6 text-lg text-black/70 leading-relaxed">
               <p>
@@ -89,7 +75,7 @@ export const AboutTrajectorySection = () => {
                 espaço.
               </p>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

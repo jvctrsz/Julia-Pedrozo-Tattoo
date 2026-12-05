@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
-import PageHeader from "../Components/PageHeader";
-import ContactInfoSection from "../Components/contact/ContactInfoSection";
-import ContactStudioPhoto from "../Components/contact/ContactStudioPhoto";
-import ContactWhatsAppCTA from "../Components/contact/ContactWhatsAppCTA";
+import PageHeader from "@/app/Components/PageHeader";
+import ContactInfoSection from "@/app/Components/contact/ContactInfoSection";
+import ContactStudioPhoto from "@/app/Components/contact/ContactStudioPhoto";
+import ContactWhatsAppCTA from "@/app/Components/contact/ContactWhatsAppCTA";
 
 export const metadata: Metadata = {
   title: "Contatos",
@@ -12,12 +12,6 @@ export const metadata: Metadata = {
   },
   description:
     "Entre em contato com Julia Pedrozo para agendar sua tatuagem em Sinop, MT. Atendimentos de segunda a sábado.",
-  keywords: [
-    "contato tatuagem sinop",
-    "agendar tatuagem",
-    "julia pedrozo contato",
-    "studio tattoo sinop mt",
-  ],
   openGraph: {
     ...SHARED_OPEN_GRAPH,
     title: "Contatos | Julia Pedrozo Tattoo",

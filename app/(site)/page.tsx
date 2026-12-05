@@ -1,27 +1,15 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
-import { HeroSection } from "./Components/home/HeroSection";
-import { FeaturedWorksSection } from "./Components/home/FeaturedWorksSection";
+import { HeroSection } from "@/app/Components/home/HeroSection";
+import { FeaturedWorksSection } from "@/app/Components/home/FeaturedWorksSection";
 
 export const metadata: Metadata = {
-  title: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT",
+  title: { absolute: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT" },
   alternates: {
     canonical: "/",
   },
   description:
     "Portfólio de Julia Pedrozo, tatuadora especialista em Blackwork e Fine Line em Sinop - MT. Também atende Anime, Old School e Floral. Agende sua tatuagem.",
-  keywords: [
-    "tatuadora",
-    "tattoo",
-    "sinop",
-    "sinop mt",
-    "fine line",
-    "blackwork",
-    "anime tattoo",
-    "old school",
-    "julia pedrozo",
-    "tatuadora sinop",
-  ],
   openGraph: {
     ...SHARED_OPEN_GRAPH,
     title: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT",

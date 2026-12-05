@@ -32,9 +32,10 @@ export async function GET(req: NextRequest) {
   const type = requestedType ?? DEFAULT_WORK_TYPE;
   const timestamp = Math.round(Date.now() / 1000);
   const folder = WORK_TYPE_CONFIG[type].folder;
+  const allowedFormats = "jpg,png,webp";
 
   const signature = cloudinary.utils.api_sign_request(
-    { timestamp, folder },
+    { timestamp, folder, allowed_formats: allowedFormats },
     process.env.CLOUDINARY_API_SECRET!,
   );
 
@@ -44,6 +45,7 @@ export async function GET(req: NextRequest) {
     apiKey: process.env.CLOUDINARY_API_KEY,
     cloudName: process.env.CLOUDINARY_CLOUD_NAME,
     folder,
+    allowedFormats,
     type,
   });
 }
