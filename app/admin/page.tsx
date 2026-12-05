@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import LoginForm from "./_components/LoginForm";
 import AdminPanel from "./_components/AdminPanel";
-import { verifyToken } from "@/lib/auth";
+import { SESSION_COOKIE, verifyToken } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Admin",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session");
+  const session = cookieStore.get(SESSION_COOKIE);
   const isAuthenticated = await verifyToken(session?.value);
 
   if (!isAuthenticated) {
