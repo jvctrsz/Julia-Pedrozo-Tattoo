@@ -39,6 +39,7 @@ interface SignResponse {
   apiKey: string;
   cloudName: string;
   folder: string;
+  allowedFormats: string;
   type: WorkType;
 }
 
@@ -138,6 +139,7 @@ export default function AdminWorkManager({
       formData.append("timestamp", String(signData.timestamp));
       formData.append("api_key", signData.apiKey);
       formData.append("folder", signData.folder);
+      formData.append("allowed_formats", signData.allowedFormats);
 
       const cloudResponse = await fetch(
         `https://api.cloudinary.com/v1_1/${signData.cloudName}/image/upload`,
@@ -299,7 +301,7 @@ export default function AdminWorkManager({
                 ref={fileInputRef}
                 id={`file-upload-${type}`}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 onChange={handleFileChange}
                 className="sr-only"
               />
