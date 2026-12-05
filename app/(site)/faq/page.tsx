@@ -11,14 +11,6 @@ export const metadata: Metadata = {
   },
   description:
     "Tire suas dúvidas sobre tatuagem com Julia Pedrozo em Sinop - MT. Veja informações sobre orçamento, agendamento, cuidados pós-tattoo, pagamento e estilos disponíveis.",
-  keywords: [
-    "dúvidas tatuagem",
-    "perguntas frequentes tatuagem",
-    "cuidados pós tatuagem",
-    "agendamento tattoo sinop",
-    "orçamento tatuagem sinop",
-    "julia pedrozo",
-  ],
   openGraph: {
     ...SHARED_OPEN_GRAPH,
     title: "Dúvidas Frequentes | Julia Pedrozo Tattoo",

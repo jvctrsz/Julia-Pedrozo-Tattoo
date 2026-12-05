@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   },
   description:
     "Conheça os trabalhos de Julia Pedrozo — tatuagens em Fine Line, Blackwork e Floral em Sinop, MT.",
-  keywords: ["portfólio tatuagem", "fine line sinop", "blackwork sinop", "floral tattoo", "julia pedrozo"],
   openGraph: {
     ...SHARED_OPEN_GRAPH,
     title: "Portfólio | Julia Pedrozo Tattoo",
