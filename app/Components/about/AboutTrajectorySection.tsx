@@ -23,7 +23,7 @@ export const AboutTrajectorySection = () => {
   const yearsOfExperience = calculateExperienceYears();
 
   return (
-    <section aria-label="Trajetória da Artista" className="py-24 lg:py-32">
+    <section aria-labelledby="trajectory-title" className="py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <motion.figure
@@ -61,7 +61,7 @@ export const AboutTrajectorySection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <SectionTitle title="Minha" subTitle="Trajetória" />
+            <SectionTitle id="trajectory-title" title="Minha" subTitle="Trajetória" />
             <div className="space-y-6 text-lg text-black/70 leading-relaxed">
               <p>
                 Minha história com a arte começou muito antes da tatuagem. Desde

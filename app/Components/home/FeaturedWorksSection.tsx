@@ -13,10 +13,7 @@ export const FeaturedWorksSection = () => {
 
   return (
     <>
-      <section
-        aria-label="Galeria de Trabalhos em Destaque"
-        className="py-24 lg:py-32"
-      >
+      <section aria-labelledby="featured-works-title" className="py-24 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -25,13 +22,14 @@ export const FeaturedWorksSection = () => {
             transition={{ duration: 0.6 }}
             className="flex items-center justify-between mb-16"
           >
-            <SectionTitle title="Trabalhos" subTitle="Finalizados" />
-            <nav
-              aria-label="Ver portfólio completo"
-              className="hidden sm:block"
-            >
+            <SectionTitle
+              id="featured-works-title"
+              title="Trabalhos"
+              subTitle="Finalizados"
+            />
+            <div className="hidden sm:block">
               <ButtonNav path="/portfolio">Ver Todos</ButtonNav>
-            </nav>
+            </div>
           </motion.div>
 
           <ul
@@ -52,12 +50,9 @@ export const FeaturedWorksSection = () => {
             ))}
           </ul>
 
-          <nav
-            aria-label="Ver portfólio completo"
-            className="mt-8 text-center sm:hidden"
-          >
+          <div className="mt-8 text-center sm:hidden">
             <ButtonNav path="/portfolio">Ver Todos</ButtonNav>
-          </nav>
+          </div>
         </div>
       </section>
 

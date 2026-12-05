@@ -38,8 +38,8 @@ const contactItems = [
 ];
 
 const scheduleItems = [
-  { day: "Seg - Qui", hours: "09:00 - 19:00" },
-  { day: "Sex - Sab", hours: "10:30" },
+  { day: "Segunda a quinta", hours: "09:00 às 19:00" },
+  { day: "Sexta e sábado", hours: "10:30" },
   { day: "Domingo", hours: "Fechado" },
 ];
 
@@ -61,7 +61,7 @@ const ContactInfoSection = () => {
               {icon}
             </span>
             <div>
-              <strong className="block text-sm uppercase tracking-wider mb-1 text-gray-400 font-normal">
+              <strong className="block text-sm uppercase tracking-wider mb-1 text-black/60 font-normal">
                 {label}
               </strong>
               {content}
@@ -71,7 +71,7 @@ const ContactInfoSection = () => {
       </ul>
 
       <aside className="bg-neutral-50 p-8" aria-label="Horários de atendimento">
-        <h3 className="text-xl mb-4 text-gray-400">Atendimentos</h3>
+        <h3 className="text-xl mb-4 text-black/60">Atendimentos</h3>
         <dl className="space-y-2 text-black/70">
           {scheduleItems.map(({ day, hours }) => (
             <div key={day} className="flex justify-between">

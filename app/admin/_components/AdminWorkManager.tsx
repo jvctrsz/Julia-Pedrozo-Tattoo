@@ -243,7 +243,7 @@ export default function AdminWorkManager({
         <section aria-labelledby={`upload-title-${type}`}>
           <h3
             id={`upload-title-${type}`}
-            className="text-xs uppercase tracking-widest text-black/40 mb-8 pb-4 border-b border-black/10"
+            className="text-xs uppercase tracking-widest text-black/60 mb-8 pb-4 border-b border-black/10"
           >
             {uploadTitle}
           </h3>
@@ -261,7 +261,7 @@ export default function AdminWorkManager({
             <div>
               <label
                 htmlFor={`file-upload-${type}`}
-                className="block text-xs uppercase tracking-widest text-black/40 mb-3"
+                className="block text-xs uppercase tracking-widest text-black/60 mb-3"
               >
                 Arquivo
               </label>
@@ -287,7 +287,7 @@ export default function AdminWorkManager({
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   aria-controls={`file-upload-${type}`}
-                  className="w-full aspect-3/4 border border-dashed border-black/20 flex flex-col items-center justify-center gap-3 text-black/30 hover:text-black/60 hover:border-black/40 transition-colors cursor-pointer"
+                  className="w-full aspect-3/4 border border-dashed border-black/20 flex flex-col items-center justify-center gap-3 text-black/60 hover:text-black hover:border-black/40 transition-colors cursor-pointer"
                 >
                   <ArrowUpTrayIcon className="size-8" />
                   <span className="text-xs uppercase tracking-widest">
@@ -309,7 +309,7 @@ export default function AdminWorkManager({
               <div>
                 <label
                   htmlFor={`title-${type}`}
-                  className="block text-xs uppercase tracking-widest text-black/40 mb-3"
+                  className="block text-xs uppercase tracking-widest text-black/60 mb-3"
                 >
                   Título
                 </label>
@@ -321,14 +321,14 @@ export default function AdminWorkManager({
                   placeholder="Ex: Flor de Lótus"
                   maxLength={100}
                   required
-                  className="w-full border border-black/20 text-black px-4 py-3 text-sm placeholder:text-black/20 focus:outline-none focus:border-black/60 transition-colors"
+                  className="w-full border border-black/20 text-black px-4 py-3 text-sm placeholder:text-black/20 focus:border-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors"
                 />
               </div>
             )}
 
             {managesCategories && (
               <fieldset>
-                <legend className="block text-xs uppercase tracking-widest text-black/40 mb-3">
+                <legend className="block text-xs uppercase tracking-widest text-black/60 mb-3">
                   Categoria
                 </legend>
                 <div className="flex flex-wrap gap-2">
@@ -368,16 +368,16 @@ export default function AdminWorkManager({
         <section aria-labelledby={`list-title-${type}`}>
           <h3
             id={`list-title-${type}`}
-            className="text-xs uppercase tracking-widest text-black/40 mb-8 pb-4 border-b border-black/10"
+            className="text-xs uppercase tracking-widest text-black/60 mb-8 pb-4 border-b border-black/10"
           >
-            {listTitle} <span className="text-black/20">({images.length})</span>
+            {listTitle} <span className="text-black/60">({images.length})</span>
           </h3>
 
           {type === "disponivel" && (
             <div className="mb-6">
               <label
                 htmlFor="available-work-search"
-                className="block text-xs uppercase tracking-widest text-black/40 mb-3"
+                className="block text-xs uppercase tracking-widest text-black/60 mb-3"
               >
                 Buscar arte
               </label>
@@ -393,11 +393,11 @@ export default function AdminWorkManager({
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="Nome, código ou arquivo"
                   aria-controls="available-works-list"
-                  className="w-full border border-black/20 py-3 pl-11 pr-4 text-sm text-black placeholder:text-black/25 focus:border-black/60 focus:outline-none transition-colors"
+                  className="w-full border border-black/20 py-3 pl-11 pr-4 text-sm text-black placeholder:text-black/25 focus:border-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black transition-colors"
                 />
               </div>
               {searchTerm && (
-                <p className="mt-2 text-xs text-black/40" aria-live="polite">
+                <p className="mt-2 text-xs text-black/60" aria-live="polite">
                   {filteredImages.length} resultado
                   {filteredImages.length === 1 ? "" : "s"}
                 </p>
@@ -422,11 +422,11 @@ export default function AdminWorkManager({
               ))}
             </div>
           ) : images.length === 0 ? (
-            <p className="text-black/30 text-sm text-center py-24">
+            <p className="text-black/60 text-sm text-center py-24">
               {emptyMessage}
             </p>
           ) : filteredImages.length === 0 ? (
-            <p className="text-black/30 text-sm text-center py-24">
+            <p className="text-black/60 text-sm text-center py-24">
               Nenhuma arte encontrada para essa busca.
             </p>
           ) : (
@@ -450,7 +450,7 @@ export default function AdminWorkManager({
                     {managesCategories && image.category && (
                       <>
                         <dt className="sr-only">Categoria</dt>
-                        <dd className="text-black/30 text-xs uppercase tracking-wider">
+                        <dd className="text-black/60 text-xs uppercase tracking-wider">
                           {image.category}
                         </dd>
                       </>
@@ -462,7 +462,7 @@ export default function AdminWorkManager({
                     {type === "disponivel" && (
                       <>
                         <dt className="sr-only">Código</dt>
-                        <dd className="text-black/35 text-xs truncate">
+                        <dd className="text-black/60 text-xs truncate">
                           Código: {getWorkCode(image.id)}
                         </dd>
                       </>

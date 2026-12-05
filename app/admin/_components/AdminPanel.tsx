@@ -40,7 +40,7 @@ export default function AdminPanel() {
       <header className="sticky top-16 z-40 border-b border-black/10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div>
-            <p className="text-black/30 text-xs uppercase tracking-[0.3em]">
+            <p className="text-black/60 text-xs uppercase tracking-[0.3em]">
               Julia Pedrozo
             </p>
             <h1
@@ -52,7 +52,7 @@ export default function AdminPanel() {
           </div>
           <button
             onClick={handleLogout}
-            className="text-black/40 hover:text-black text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            className="text-black/60 hover:text-black text-xs uppercase tracking-widest transition-colors cursor-pointer"
           >
             Sair
           </button>
@@ -74,7 +74,7 @@ export default function AdminPanel() {
                     index > 0 ? "border-l border-black/15" : "",
                     selected
                       ? "bg-black text-white"
-                      : "bg-white text-black/45 hover:text-black hover:bg-black/5",
+                      : "bg-white text-black/60 hover:text-black hover:bg-black/5",
                   )
                 }
               >

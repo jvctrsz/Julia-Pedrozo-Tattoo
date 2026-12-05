@@ -19,7 +19,7 @@ export default function NotFound() {
             className="flex flex-col items-start"
           >
             <div className="flex items-center gap-4 mb-8 w-full max-w-2xl">
-              <p className="text-black/30 text-xs uppercase tracking-[0.4em] m-0">
+              <p className="text-black/60 text-xs uppercase tracking-[0.4em] m-0">
                 Erro 404
               </p>
               <hr
@@ -37,7 +37,7 @@ export default function NotFound() {
               }}
             >
               Página não{" "}
-              <span className="font-light text-black/30">encontrada</span>
+              <span className="font-light text-black/50">encontrada</span>
             </h1>
 
             <p className="text-black/60 max-w-lg mb-12 text-lg">

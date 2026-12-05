@@ -8,7 +8,7 @@ import { LOCAL_BLUR_DATA_URL } from "@/src/Utils/imageUtils";
 export const HeroSection = () => {
   return (
     <section
-      aria-label="Apresentação da Tatuadora"
+      aria-labelledby="hero-title"
       className="relative flex flex-col gap-12 overflow-hidden bg-neutral-50 px-4 py-24 sm:px-6 lg:min-h-[92vh] lg:justify-end lg:px-16 lg:pt-0 lg:pb-20 xl:px-28"
     >
       <figure className="relative m-0 aspect-3/4 overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%]">
@@ -31,11 +31,11 @@ export const HeroSection = () => {
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
         className="relative z-10 lg:max-w-3xl lg:font-display"
       >
-        <p className="mb-4 text-sm uppercase tracking-[0.3em] text-black/40 lg:mb-5 lg:text-xs lg:tracking-[0.35em]">
+        <p className="mb-4 text-sm uppercase tracking-[0.3em] text-black/60 lg:mb-5 lg:text-xs lg:tracking-[0.35em]">
           Tatuadora · Sinop, MT
         </p>
 
-        <h1 className="mb-4 font-display text-4xl font-bold text-black/90 lg:mb-6 lg:text-[clamp(5rem,9vw,9rem)] lg:leading-none lg:tracking-[-0.03em]">
+        <h1 id="hero-title" className="mb-4 font-display text-4xl font-bold text-black/90 lg:mb-6 lg:text-[clamp(5rem,9vw,9rem)] lg:leading-none lg:tracking-[-0.03em]">
           <span className="lg:block">Julia</span>{" "}
           <span className="lg:block">Pedrozo</span>
         </h1>

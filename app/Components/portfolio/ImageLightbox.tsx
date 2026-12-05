@@ -260,7 +260,7 @@ export const ImageLightbox = ({
 
             <figcaption className="mt-4 text-center">
               {showCategory && current.category && (
-                <p className="text-white/40 text-xs uppercase tracking-widest mb-1">
+                <p className="text-white/60 text-xs uppercase tracking-widest mb-1">
                   {current.category}
                 </p>
               )}
@@ -301,7 +301,7 @@ export const ImageLightbox = ({
                 </div>
               )}
               {showQuote && (
-                <p className="mt-3 text-xs text-white/40">
+                <p className="mt-3 text-xs text-white/60">
                   Dica: baixe a imagem e anexe na conversa para agilizar o
                   orçamento.
                 </p>
