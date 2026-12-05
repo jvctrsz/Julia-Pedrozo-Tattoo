@@ -21,11 +21,22 @@ export const metadata: Metadata = {
   },
 };
 
+const calculateExperienceYears = () => {
+  const startDate = new Date(2022, 7, 1);
+  const today = new Date();
+  let years = today.getFullYear() - startDate.getFullYear();
+  const m = today.getMonth() - startDate.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < startDate.getDate())) {
+    years--;
+  }
+  return years;
+};
+
 export default function About() {
   return (
     <>
       <PageHeader page="Sobre" title="Minha" subTitle="História" />
-      <AboutTrajectorySection />
+      <AboutTrajectorySection yearsOfExperience={calculateExperienceYears()} />
       <AboutSpecializationsSection />
       <AboutStudioSection />
     </>
