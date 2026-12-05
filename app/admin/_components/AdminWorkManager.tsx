@@ -536,7 +536,9 @@ export default function AdminWorkManager({
               id={`delete-description-${type}`}
               className="mt-3 text-sm leading-6 text-black/60"
             >
-              A imagem &quot;{pendingDelete.title}&quot; será removida
+              A imagem{" "}
+              {pendingDelete.title && <>&quot;{pendingDelete.title}&quot; </>}
+              de código {getWorkCode(pendingDelete.id)} será removida
               permanentemente do painel e do armazenamento.
             </p>
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
