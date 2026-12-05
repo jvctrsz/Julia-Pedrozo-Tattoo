@@ -40,7 +40,7 @@ export default function LoginForm() {
     >
       <div className="w-full max-w-sm">
         <header className="mb-12 text-center">
-          <p className="text-white/30 text-xs uppercase tracking-[0.3em] mb-3">
+          <p className="text-white/60 text-xs uppercase tracking-[0.3em] mb-3">
             Julia Pedrozo
           </p>
           <h1
@@ -55,7 +55,7 @@ export default function LoginForm() {
           <div className="mb-6">
             <label
               htmlFor="password"
-              className="block text-white/40 text-xs uppercase tracking-widest mb-3"
+              className="block text-white/60 text-xs uppercase tracking-widest mb-3"
             >
               Senha
             </label>
@@ -67,12 +67,15 @@ export default function LoginForm() {
               placeholder="••••••••"
               required
               autoComplete="current-password"
-              className="w-full bg-transparent border border-white/20 text-white px-4 py-3 text-sm placeholder:text-white/20 focus:outline-none focus:border-white/60 transition-colors"
+              aria-invalid={!!error}
+              aria-describedby={error ? "password-error" : undefined}
+              className="w-full bg-transparent border border-white/20 text-white px-4 py-3 text-sm placeholder:text-white/20 focus:border-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
             />
           </div>
 
           {error && (
             <p
+              id="password-error"
               role="alert"
               className="text-red-400 text-xs uppercase tracking-widest mb-6"
             >

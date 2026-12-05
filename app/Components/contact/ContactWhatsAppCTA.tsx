@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import SectionTitle from "../SectionTitle";
 
 interface ContactWhatsAppCTAProps {
+  titleId?: string;
   title?: string;
   subTitle?: string;
   description?: string;
@@ -14,6 +15,7 @@ interface ContactWhatsAppCTAProps {
 }
 
 const ContactWhatsAppCTA = ({
+  titleId,
   title = "Preparado",
   subTitle = "para sua próxima tattoo?",
   description = "O jeito mais rápido de agendar é pelo WhatsApp. Me manda uma mensagem com sua ideia, referências e o local do corpo — e a gente conversa!",
@@ -29,7 +31,7 @@ const ContactWhatsAppCTA = ({
       className="flex flex-col gap-8"
     >
       <div className="space-y-6">
-        <SectionTitle title={title} subTitle={subTitle} />
+        <SectionTitle id={titleId} title={title} subTitle={subTitle} />
         <p className="text-black/70 leading-relaxed text-lg">{description}</p>
       </div>
 
@@ -43,7 +45,7 @@ const ContactWhatsAppCTA = ({
         {buttonLabel}
       </a>
 
-      <small className="text-black/40">
+      <small className="text-black/60">
         Respondemos em até 24 horas nos dias de atendimento.
       </small>
     </motion.div>

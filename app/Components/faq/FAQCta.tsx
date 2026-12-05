@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 
 export const FAQCta = () => {
   return (
-    <section aria-label="Ainda tem dúvidas?" className="py-24 bg-neutral-50">
+    <section aria-labelledby="faq-cta-title" className="py-24 bg-neutral-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -13,6 +13,7 @@ export const FAQCta = () => {
           transition={{ duration: 0.6 }}
         >
           <h2
+            id="faq-cta-title"
             className="font-bold leading-none text-black/90 mb-6"
             style={{
               fontSize: "clamp(2rem, 4vw, 4rem)",
@@ -20,7 +21,7 @@ export const FAQCta = () => {
             }}
           >
             Continua com{" "}
-            <span className="font-light text-black/30">Dúvidas?</span>
+            <span className="font-light text-black/50">Dúvidas?</span>
           </h2>
           <p className="text-base text-black/60 mb-8 max-w-lg mx-auto leading-relaxed">
             Não encontrou o que precisava? Entre em contato e respondo

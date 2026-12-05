@@ -42,11 +42,12 @@ export default async function AvailableWorksPage() {
       />
 
       <section
-        aria-label="Contato sobre uma arte disponível"
+        aria-labelledby="available-cta-title"
         className="border-t border-black/10 py-20 lg:py-28"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <ContactWhatsAppCTA
+            titleId="available-cta-title"
             title="Gostou de"
             subTitle="uma arte?"
             description="Abra a arte que você gostou e selecione “Orçar esta arte”: a mensagem já vai com o código dela. Se preferir, fale comigo direto pelo WhatsApp e conversamos sobre tamanho, aplicação e agendamento."

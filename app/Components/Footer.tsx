@@ -7,18 +7,18 @@ const Footer = () => {
     <footer className="bg-black text-white divide-y divide-white/10 ">
       <div className="grid md:grid-cols-3 gap-12 max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         <div>
-          <h3 className="text-2xl mb-4">
+          <p className="text-2xl mb-4">
             JULIA<span className="text-white/60">PEDROZO</span>
-          </h3>
+          </p>
           <p className="text-white/60">
             Tatuadora especialista em Blackwork, Fine Line e outros estilos. Sinop - MT.
           </p>
         </div>
 
         <div>
-          <h4 className="text-sm uppercase tracking-wider mb-4">
+          <h2 className="text-sm uppercase tracking-wider mb-4">
             Acesso Rápido
-          </h4>
+          </h2>
           <ul className="flex flex-col gap-2">
             <li>
               <Link
@@ -56,7 +56,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <h4 className="text-sm uppercase tracking-wider mb-4">Contatos</h4>
+          <h2 className="text-sm uppercase tracking-wider mb-4">Contatos</h2>
           <ul className="flex gap-4" aria-label="Redes sociais">
             <li>
               <a

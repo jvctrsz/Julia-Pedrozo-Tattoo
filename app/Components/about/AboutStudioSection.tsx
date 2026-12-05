@@ -10,7 +10,7 @@ import { classNames } from "@/src/miscellaneous";
 export const AboutStudioSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   return (
-    <section aria-label="O Studio" className="py-24 lg:py-32 bg-neutral-50">
+    <section aria-labelledby="studio-title" className="py-24 lg:py-32 bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <motion.div
@@ -19,7 +19,7 @@ export const AboutStudioSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <SectionTitle title="Meu" subTitle="Espaço" />
+            <SectionTitle id="studio-title" title="Meu" subTitle="Espaço" />
             <div className="space-y-6 text-lg text-black/70 leading-relaxed">
               <p>
                 Preparei um ambiente com aconchego e tranquilidade. O estúdio

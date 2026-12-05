@@ -1,12 +1,14 @@
 interface SectionTitleProps {
+  id?: string;
   title: string;
   subTitle: string;
 }
 
-const SectionTitle = ({ subTitle, title }: SectionTitleProps) => {
+const SectionTitle = ({ id, subTitle, title }: SectionTitleProps) => {
   return (
     <h2
-      className="text-4xl lg:text-5xl mb-8 text-black/30"
+      id={id}
+      className="text-4xl lg:text-5xl mb-8 text-black/50"
       style={{ fontFamily: "'Didot', serif" }}
     >
       <span className="text-3xl">{title}</span>

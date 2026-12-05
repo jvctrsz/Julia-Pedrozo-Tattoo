@@ -96,7 +96,7 @@ export const WorkCard = ({
           )}
         >
           {showCategory && work.category && (
-            <span className="text-white/60 text-xs uppercase tracking-wider mb-2 block">
+            <span className="text-white/80 text-xs uppercase tracking-wider mb-2 block">
               {work.category}
             </span>
           )}
