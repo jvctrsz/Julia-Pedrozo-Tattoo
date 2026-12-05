@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
 import PageHeader from "../Components/PageHeader";
-import { PortfolioGrid } from "../Components/portfolio/PortfolioGrid";
+import { WorksGrid } from "../Components/portfolio/PortfolioGrid";
+import { getGalleryItems } from "@/lib/works";
+import { featuredWorks } from "@/src/Utils/mockData";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Portfólio",
@@ -20,11 +24,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Portfolio() {
+export default async function Portfolio() {
+  const items = [...featuredWorks, ...(await getGalleryItems("realizado"))];
+
   return (
     <>
       <PageHeader page="Portfólio" title="Minha" subTitle="Arte" />
-      <PortfolioGrid />
+      <WorksGrid
+        type="realizado"
+        items={items}
+        galleryLabel="Itens do portfólio"
+        emptyMessage="Nenhum trabalho encontrado nesta categoria."
+      />
     </>
   );
 }

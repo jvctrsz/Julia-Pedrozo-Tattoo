@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { isAuthenticated, isSameOrigin } from "@/lib/auth";
 import {
   DEFAULT_WORK_TYPE,
   isPublicIdForWorkType,
   isWorkType,
+  WORK_CATEGORIES,
   WORK_TYPE_CONFIG,
 } from "@/src/types/work";
 
@@ -42,7 +44,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
+
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "JSON inválido" }, { status: 400 });
+  }
+
   const { url, publicId, title, category } = body;
   const type = body.type ?? DEFAULT_WORK_TYPE;
 
@@ -60,24 +67,41 @@ export async function POST(req: NextRequest) {
     !publicId.trim()
   ) {
     return NextResponse.json(
-      { error: "Campos obrigatórios: url, publicId e title" },
+      { error: "Campos obrigatórios: url e publicId" },
       { status: 400 },
     );
   }
 
-  if (type === "realizado" && (typeof title !== "string" || !title.trim())) {
+  if (
+    !url.startsWith(
+      `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/`,
+    ) ||
+    !url.includes(publicId)
+  ) {
     return NextResponse.json(
-      { error: "TÃ­tulo obrigatÃ³rio para trabalhos realizados" },
+      { error: "URL não corresponde a um arquivo deste Cloudinary." },
       { status: 400 },
     );
   }
 
   if (
     type === "realizado" &&
-    (typeof category !== "string" || !category.trim())
+    (typeof title !== "string" ||
+      !title.trim() ||
+      title.trim().length > 100)
   ) {
     return NextResponse.json(
-      { error: "Categoria obrigatória para trabalhos realizados" },
+      { error: "Título obrigatório, com até 100 caracteres, para trabalhos realizados" },
+      { status: 400 },
+    );
+  }
+
+  if (
+    type === "realizado" &&
+    !(WORK_CATEGORIES as readonly unknown[]).includes(category)
+  ) {
+    return NextResponse.json(
+      { error: "Categoria inválida para trabalhos realizados" },
       { status: 400 },
     );
   }
@@ -94,13 +118,13 @@ export async function POST(req: NextRequest) {
       url,
       publicId,
       title: type === "realizado" ? title.trim() : null,
-      category:
-        type === "realizado" && typeof category === "string"
-          ? category.trim()
-          : null,
+      category: type === "realizado" ? category : null,
       type: WORK_TYPE_CONFIG[type].databaseValue,
     },
   });
+
+  revalidatePath("/portfolio");
+  revalidatePath("/disponiveis");
 
   return NextResponse.json(image, { status: 201 });
 }

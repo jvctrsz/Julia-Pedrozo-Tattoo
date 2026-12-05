@@ -9,8 +9,6 @@ import { WorkGalleryItem } from "@/src/types/work";
 interface PortfolioGalleryProps {
   filteredItems: WorkGalleryItem[];
   activeFilter: string;
-  isLoading?: boolean;
-  hasError?: boolean;
   galleryLabel?: string;
   emptyMessage?: string;
   showCategory?: boolean;
@@ -20,8 +18,6 @@ interface PortfolioGalleryProps {
 export const PortfolioGallery = ({
   filteredItems,
   activeFilter,
-  isLoading,
-  hasError,
   galleryLabel = "Itens do portfólio",
   emptyMessage = "Nenhum trabalho encontrado nesta categoria.",
   showCategory = true,
@@ -51,33 +47,14 @@ export const PortfolioGallery = ({
                   showCategory={showCategory}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  transition={{ duration: 0.6, delay: Math.min(index, 6) * 0.08 }}
                   onOpen={() => setLightboxIndex(index)}
                 />
               ))}
-
-              {isLoading &&
-                !hasError &&
-                Array.from({ length: 6 }).map((_, i) => (
-                  <motion.li
-                    key={`skeleton-${i}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="aspect-3/4 shimmer rounded-sm"
-                    aria-hidden="true"
-                  />
-                ))}
             </motion.ul>
           </AnimatePresence>
 
-          {hasError && (
-            <p role="alert" className="text-center text-red-600 py-24">
-              Não foi possível carregar os trabalhos. Tente novamente.
-            </p>
-          )}
-
-          {!filteredItems.length && !isLoading && !hasError && (
+          {!filteredItems.length && (
             <p className="text-center text-black/60 py-24">{emptyMessage}</p>
           )}
         </div>
