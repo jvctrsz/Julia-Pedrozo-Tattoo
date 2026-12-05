@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
-import { HeroSection } from "./Components/home/HeroSection";
-import { FeaturedWorksSection } from "./Components/home/FeaturedWorksSection";
+import { HeroSection } from "@/app/Components/home/HeroSection";
+import { FeaturedWorksSection } from "@/app/Components/home/FeaturedWorksSection";
 
 export const metadata: Metadata = {
-  title: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT",
+  title: { absolute: "Julia Pedrozo Tattoo | Tatuadora em Sinop - MT" },
   alternates: {
     canonical: "/",
   },

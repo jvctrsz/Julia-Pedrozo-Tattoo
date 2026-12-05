@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
-import PageHeader from "../Components/PageHeader";
-import { AboutTrajectorySection } from "../Components/about/AboutTrajectorySection";
-import { AboutSpecializationsSection } from "../Components/about/AboutSpecializationsSection";
-import { AboutStudioSection } from "../Components/about/AboutStudioSection";
+import PageHeader from "@/app/Components/PageHeader";
+import { AboutTrajectorySection } from "@/app/Components/about/AboutTrajectorySection";
+import { AboutSpecializationsSection } from "@/app/Components/about/AboutSpecializationsSection";
+import { AboutStudioSection } from "@/app/Components/about/AboutStudioSection";
 
 export const metadata: Metadata = {
   title: "Sobre",

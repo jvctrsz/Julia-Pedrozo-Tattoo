@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
-import PageHeader from "../Components/PageHeader";
-import { FAQList } from "../Components/faq/FAQList";
-import { FAQCta } from "../Components/faq/FAQCta";
+import PageHeader from "@/app/Components/PageHeader";
+import { FAQList } from "@/app/Components/faq/FAQList";
+import { FAQCta } from "@/app/Components/faq/FAQCta";
 
 export const metadata: Metadata = {
   title: "Dúvidas Frequentes",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SHARED_OPEN_GRAPH } from "@/src/config";
-import PageHeader from "../Components/PageHeader";
-import { WorksGrid } from "../Components/portfolio/PortfolioGrid";
+import PageHeader from "@/app/Components/PageHeader";
+import { WorksGrid } from "@/app/Components/portfolio/PortfolioGrid";
 import { getGalleryItems } from "@/lib/works";
 import { featuredWorks } from "@/src/Utils/mockData";
 
