@@ -1,7 +1,5 @@
-"use client";
-
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL } from "@/src/config";
-import { motion } from "motion/react";
+import Reveal from "../Reveal";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { FaMapLocation } from "react-icons/fa6";
 
@@ -45,12 +43,7 @@ const scheduleItems = [
 
 const ContactInfoSection = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
+    <Reveal>
       <ul className="space-y-6 mb-12" aria-label="Canais de contato">
         {contactItems.map(({ icon, label, content }) => (
           <li key={label} className="flex items-start gap-4">
@@ -81,7 +74,7 @@ const ContactInfoSection = () => {
           ))}
         </dl>
       </aside>
-    </motion.div>
+    </Reveal>
   );
 };
 

@@ -1,20 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import Image from "next/image";
 import tattooArt from "@/public/images/tattoo-art.webp";
 import { classNames } from "@/src/miscellaneous";
+import Reveal from "../Reveal";
 
 const ContactStudioPhoto = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   return (
     <section aria-label="Foto do estúdio" className="py-24 bg-neutral-50">
-      <motion.figure
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+      <Reveal
+        as="figure"
         className="relative aspect-21/9 max-w-7xl mx-auto bg-neutral-200 overflow-hidden m-0"
       >
         <div
@@ -36,7 +33,7 @@ const ContactStudioPhoto = () => {
           placeholder="blur"
           onLoad={() => setIsLoaded(true)}
         />
-      </motion.figure>
+      </Reveal>
     </section>
   );
 };

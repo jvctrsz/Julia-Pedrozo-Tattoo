@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "motion/react";
 import { ButtonNav } from "@/app/Components";
 import { LOCAL_BLUR_DATA_URL } from "@/src/Utils/imageUtils";
 
@@ -25,12 +22,7 @@ export const HeroSection = () => {
         <div className="absolute inset-0 hidden bg-linear-to-r from-neutral-50 via-neutral-50/30 to-transparent lg:block" />
       </figure>
 
-      <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="relative z-10 lg:max-w-3xl lg:font-display"
-      >
+      <div className="relative z-10 lg:max-w-3xl lg:font-display animate-enter-left">
         <p className="mb-4 text-sm uppercase tracking-[0.3em] text-black/60 lg:mb-5 lg:text-xs lg:tracking-[0.35em]">
           Tatuadora · Sinop, MT
         </p>
@@ -46,7 +38,7 @@ export const HeroSection = () => {
         </p>
 
         <ButtonNav path="/sobre">Saiba Mais</ButtonNav>
-      </motion.div>
+      </div>
     </section>
   );
 };

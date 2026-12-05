@@ -1,17 +1,10 @@
-"use client";
-
-import { motion } from "motion/react";
+import Reveal from "../Reveal";
 
 export const FAQCta = () => {
   return (
     <section aria-labelledby="faq-cta-title" className="py-24 bg-neutral-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <Reveal>
           <h2
             id="faq-cta-title"
             className="font-bold leading-none text-black/90 mb-6"
@@ -33,7 +26,7 @@ export const FAQCta = () => {
           >
             Entre em contato
           </a>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

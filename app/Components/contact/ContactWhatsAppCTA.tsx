@@ -1,9 +1,7 @@
-"use client";
-
 import { WHATSAPP_URL } from "@/src/config";
-import { motion } from "motion/react";
 import { FaWhatsapp } from "react-icons/fa";
 import SectionTitle from "../SectionTitle";
+import Reveal from "../Reveal";
 
 interface ContactWhatsAppCTAProps {
   titleId?: string;
@@ -23,13 +21,7 @@ const ContactWhatsAppCTA = ({
   buttonLabel = "Falar no WhatsApp",
 }: ContactWhatsAppCTAProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="flex flex-col gap-8"
-    >
+    <Reveal className="flex flex-col gap-8">
       <div className="space-y-6">
         <SectionTitle id={titleId} title={title} subTitle={subTitle} />
         <p className="text-black/70 leading-relaxed text-lg">{description}</p>
@@ -48,7 +40,7 @@ const ContactWhatsAppCTA = ({
       <small className="text-black/60">
         Respondemos em até 24 horas nos dias de atendimento.
       </small>
-    </motion.div>
+    </Reveal>
   );
 };
 

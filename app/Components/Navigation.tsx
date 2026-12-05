@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -99,35 +98,37 @@ const Navigation = () => {
           </button>
         </div>
 
-        <motion.div
-          initial={false}
-          animate={
-            isOpen
-              ? { opacity: 1, height: "auto" }
-              : { opacity: 0, height: 0 }
-          }
-          onAnimationComplete={() => setIsMenuHidden(!isOpen)}
+        <div
           hidden={isMenuHidden}
-          className="md:hidden overflow-hidden border-t border-white/10"
+          onTransitionEnd={(event) => {
+            if (event.target !== event.currentTarget) return;
+            setIsMenuHidden(!isOpen);
+          }}
+          className={classNames(
+            "md:hidden grid border-t border-white/10 transition-all duration-300 ease-out starting:grid-rows-[0fr] starting:opacity-0",
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
         >
-          <ul id="mobile-menu" className="flex flex-col gap-4 pt-6 pb-4">
-            {navLinks.map((link) => (
-              <li key={link.path}>
-                <Link
-                  href={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={classNames(
-                    "text-sm uppercase tracking-wider transition-colors",
-                    pathname === link.path ? "text-white" : "text-white/60",
-                  )}
-                  aria-current={pathname === link.path ? "page" : undefined}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+          <div className="overflow-hidden">
+            <ul id="mobile-menu" className="flex flex-col gap-4 pt-6 pb-4">
+              {navLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    href={link.path}
+                    onClick={() => setIsOpen(false)}
+                    className={classNames(
+                      "text-sm uppercase tracking-wider transition-colors",
+                      pathname === link.path ? "text-white" : "text-white/60",
+                    )}
+                    aria-current={pathname === link.path ? "page" : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </nav>
   );

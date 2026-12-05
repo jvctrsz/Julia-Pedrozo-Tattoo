@@ -24,3 +24,61 @@
   background-size: 200% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }
+
+@theme {
+  --animate-enter-left: enter-left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  --animate-enter-up: enter-up 0.6s ease-out 0.2s both;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s backwards;
+
+  @keyframes enter-left {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+  }
+
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.reveal {
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+
+@media (scripting: enabled) {
+  .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(var(--reveal-offset, 20px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.is-visible) {
+    transform: none;
+  }
+
+  .animate-enter-left,
+  .animate-enter-up,
+  .animate-pop-in {
+    animation-name: fade-in;
+  }
+}
