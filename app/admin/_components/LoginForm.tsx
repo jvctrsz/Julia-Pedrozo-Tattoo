@@ -3,8 +3,7 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
-import { isAxiosError } from "axios";
-import api from "@/src/lib/api";
+import api, { ApiError } from "@/src/lib/api";
 
 export default function LoginForm() {
   const [password, setPassword] = useState("");
@@ -21,7 +20,7 @@ export default function LoginForm() {
       await api.post("/auth/login", { password });
       router.refresh();
     } catch (err) {
-      const status = isAxiosError(err) ? err.response?.status : undefined;
+      const status = err instanceof ApiError ? err.status : undefined;
       const errorMessages: Record<number, string> = {
         401: "Senha incorreta.",
         429: "Muitas tentativas. Aguarde 15 minutos.",

@@ -124,9 +124,8 @@ export default function AdminWorkManager({
     setFeedback("");
 
     try {
-      const { data: signData } = await api.get<SignResponse>(
-        "/cloudinary/sign",
-        { params: { type } },
+      const signData = await api.get<SignResponse>(
+        `/cloudinary/sign?type=${type}`,
       );
 
       if (signData.type !== type) {
